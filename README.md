@@ -126,7 +126,7 @@ The platform operates in demonstration request mode:
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Known limits and next steps are in [ROADMAP.md](ROADMAP.md). Report security problems as described in [SECURITY.md](SECURITY.md).
 
 ---
 
