@@ -7,6 +7,8 @@ RentWheels is an automotive rental platform for Mumbai, bringing five distinct v
 - **Live Website:** [rentwheels-livid.vercel.app](https://rentwheels-livid.vercel.app/)
 - **GitHub Repository:** [github.com/Diyan4444/RentWheels](https://github.com/Diyan4444/RentWheels)
 
+![RentWheels home page](docs/screenshot.jpg)
+
 ---
 
 ## Key Features
@@ -122,6 +124,12 @@ The platform operates in demonstration request mode:
 
 ---
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in [SECURITY.md](SECURITY.md).
+
+---
+
 ## Author & Contact
 
 - **Author:** Diyan Shah
@@ -134,4 +142,4 @@ The platform operates in demonstration request mode:
 
 ## License
 
-No open-source license has been specified for this project. All rights are reserved by the author.
+The code is released under the [MIT License](LICENSE) © 2026 Diyan Shah. Vehicle names, logos and photographs belong to their respective owners and are not covered by it.
