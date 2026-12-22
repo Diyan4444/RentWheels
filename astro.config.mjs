@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://wheel-rent.netlify.app',
+  site: 'https://rentwheels-livid.vercel.app',
   output: 'static',
   trailingSlash: 'never',
   build: {

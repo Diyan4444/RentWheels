@@ -27,7 +27,7 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: 'RentWheels',
-  url: 'https://wheel-rent.netlify.app',
+  url: 'https://rentwheels-livid.vercel.app',
   locale: 'en-IN',
   currency: 'INR',
   timezone: 'Asia/Kolkata',

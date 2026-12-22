@@ -1,0 +1,200 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/browse",
+      "destination": "/fleet",
+      "permanent": true
+    },
+    {
+      "source": "/browse.html",
+      "destination": "/fleet",
+      "permanent": true
+    },
+    {
+      "source": "/cart",
+      "destination": "/trip",
+      "permanent": true
+    },
+    {
+      "source": "/cart.html",
+      "destination": "/trip",
+      "permanent": true
+    },
+    {
+      "source": "/royal_enfield",
+      "destination": "/vehicles/royal-enfield-classic-350",
+      "permanent": true
+    },
+    {
+      "source": "/royal_enfield.html",
+      "destination": "/vehicles/royal-enfield-classic-350",
+      "permanent": true
+    },
+    {
+      "source": "/ktm_390",
+      "destination": "/vehicles/ktm-390-duke",
+      "permanent": true
+    },
+    {
+      "source": "/ktm_390.html",
+      "destination": "/vehicles/ktm-390-duke",
+      "permanent": true
+    },
+    {
+      "source": "/bmw_gs",
+      "destination": "/vehicles/bmw-r-1250-gs",
+      "permanent": true
+    },
+    {
+      "source": "/bmw_gs.html",
+      "destination": "/vehicles/bmw-r-1250-gs",
+      "permanent": true
+    },
+    {
+      "source": "/honda_civic",
+      "destination": "/vehicles/honda-civic",
+      "permanent": true
+    },
+    {
+      "source": "/honda_civic.html",
+      "destination": "/vehicles/honda-civic",
+      "permanent": true
+    },
+    {
+      "source": "/toyota_rav4",
+      "destination": "/vehicles/toyota-rav4-hybrid",
+      "permanent": true
+    },
+    {
+      "source": "/toyota_rav4.html",
+      "destination": "/vehicles/toyota-rav4-hybrid",
+      "permanent": true
+    },
+    {
+      "source": "/ford_mustang",
+      "destination": "/vehicles/ford-mustang-gt",
+      "permanent": true
+    },
+    {
+      "source": "/ford_mustang.html",
+      "destination": "/vehicles/ford-mustang-gt",
+      "permanent": true
+    },
+    {
+      "source": "/vespa_gts",
+      "destination": "/vehicles/vespa-gts-300-hpe",
+      "permanent": true
+    },
+    {
+      "source": "/vespa_gts.html",
+      "destination": "/vehicles/vespa-gts-300-hpe",
+      "permanent": true
+    },
+    {
+      "source": "/yamaha_tmax",
+      "destination": "/vehicles/yamaha-tmax-tech-max",
+      "permanent": true
+    },
+    {
+      "source": "/yamaha_tmax.html",
+      "destination": "/vehicles/yamaha-tmax-tech-max",
+      "permanent": true
+    },
+    {
+      "source": "/honda_adv",
+      "destination": "/vehicles/honda-adv350",
+      "permanent": true
+    },
+    {
+      "source": "/honda_adv.html",
+      "destination": "/vehicles/honda-adv350",
+      "permanent": true
+    },
+    {
+      "source": "/volvo_bus",
+      "destination": "/vehicles/volvo-b8rle",
+      "permanent": true
+    },
+    {
+      "source": "/volvo_bus.html",
+      "destination": "/vehicles/volvo-b8rle",
+      "permanent": true
+    },
+    {
+      "source": "/mercedes_tourismo",
+      "destination": "/vehicles/mercedes-benz-tourismo",
+      "permanent": true
+    },
+    {
+      "source": "/mercedes_tourismo.html",
+      "destination": "/vehicles/mercedes-benz-tourismo",
+      "permanent": true
+    },
+    {
+      "source": "/thomas_bus",
+      "destination": "/vehicles/thomas-built-saf-t-liner-c2",
+      "permanent": true
+    },
+    {
+      "source": "/thomas_bus.html",
+      "destination": "/vehicles/thomas-built-saf-t-liner-c2",
+      "permanent": true
+    },
+    {
+      "source": "/ford_f150",
+      "destination": "/vehicles/ford-f-150",
+      "permanent": true
+    },
+    {
+      "source": "/ford_f150.html",
+      "destination": "/vehicles/ford-f-150",
+      "permanent": true
+    },
+    {
+      "source": "/kenworth_t680",
+      "destination": "/vehicles/kenworth-t680",
+      "permanent": true
+    },
+    {
+      "source": "/kenworth_t680.html",
+      "destination": "/vehicles/kenworth-t680",
+      "permanent": true
+    },
+    {
+      "source": "/rivian_r1t",
+      "destination": "/vehicles/rivian-r1t",
+      "permanent": true
+    },
+    {
+      "source": "/rivian_r1t.html",
+      "destination": "/vehicles/rivian-r1t",
+      "permanent": true
+    }
+  ]
+}

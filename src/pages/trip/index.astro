@@ -79,24 +79,12 @@ import { vehicles } from '../../data/vehicles';
 
           <div class="form-divider"></div>
 
-          <!-- Netlify Booking Enquiry Form -->
+          <!-- Booking enquiry form: the script below turns it into an email -->
           <form
             name="booking-request"
             id="bookingForm"
-            method="POST"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
             class="enquiry-form"
           >
-            <input type="hidden" name="form-name" value="booking-request" />
-            <p class="hidden-honeypot" style="display:none">
-              <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
-            </p>
-            <input type="hidden" name="reference" id="formReferenceInput" value="" />
-            <input type="hidden" name="dates_summary" id="formDatesInput" value="" />
-            <input type="hidden" name="vehicles_summary" id="formVehiclesInput" value="" />
-            <input type="hidden" name="estimated_total" id="formTotalInput" value="" />
-
             <div class="form-group">
               <label for="custName" class="caption-1">Full Name *</label>
               <input type="text" id="custName" name="name" required class="styled-input" placeholder="Your full name" />
@@ -109,7 +97,7 @@ import { vehicles } from '../../data/vehicles';
                 id="custMobile"
                 name="mobile"
                 required
-                pattern="^[6-9]\d{9}$"
+                pattern="[6-9][0-9]{9}"
                 class="styled-input"
                 placeholder="10-digit mobile number"
               />
@@ -148,7 +136,7 @@ import { vehicles } from '../../data/vehicles';
             <div id="formErrorMessage" class="form-error-banner caption-2" style="display: none;"></div>
 
             <button type="submit" id="btnSubmitEnquiry" class="btn-send-enquiry button-md">
-              Send Booking Enquiry
+              Continue to Email
             </button>
           </form>
         </div>
@@ -381,6 +369,8 @@ import { vehicles } from '../../data/vehicles';
   import { calculateRentalPeriods, getTodayKolkata } from '../../scripts/billing';
   import { vehicles } from '../../data/vehicles';
   import { formatINR } from '../../scripts/pricing';
+  import { buildEnquiryEmail } from '../../scripts/enquiry';
+  import { siteConfig } from '../../config/site';
 
   function initTripPage() {
     const emptyBox = document.getElementById('tripEmptyState');
@@ -533,7 +523,23 @@ import { vehicles } from '../../data/vehicles';
           .map((slug) => vehicles.find((v) => v.slug === slug))
           .filter(Boolean);
 
+        const data = new FormData(form);
+        const field = (name: string) => String(data.get(name) ?? '').trim();
+        const emailUrl = buildEnquiryEmail(siteConfig.contact.email, {
+          reference: ref,
+          name: field('name'),
+          mobile: field('mobile'),
+          email: field('email'),
+          pickupLocation: field('pickup_location'),
+          pickupDate: pickupInput?.value || 'Unspecified',
+          returnDate: returnInput?.value || 'Unspecified',
+          vehicles: selectedVehicles.map((v) => v?.name ?? ''),
+          estimatedTotal: grandTotalEl?.textContent?.trim() || 'Not calculated',
+          notes: field('notes'),
+        });
+
         const summary = {
+          emailUrl,
           reference: ref,
           pickupDate: pickupInput?.value || 'Unspecified',
           returnDate: returnInput?.value || 'Unspecified',
@@ -548,14 +554,15 @@ import { vehicles } from '../../data/vehicles';
         state.items = [];
         saveTripState(state);
 
-        // Navigate to confirmation page
+        // The next page asks the customer to send the email
         window.location.href = `/trip/sent?ref=${ref}`;
       });
     }
 
     render();
+    // Only redraw on changes: running the whole setup again would attach the form handlers twice.
+    window.addEventListener('rentwheels:trip-updated', render);
   }
 
   window.addEventListener('DOMContentLoaded', initTripPage);
-  window.addEventListener('rentwheels:trip-updated', initTripPage);
 </script>

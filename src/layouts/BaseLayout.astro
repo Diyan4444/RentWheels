@@ -137,7 +137,7 @@ const canonicalURL = new URL(Astro.url.pathname, siteConfig.url).toString();
           <p class="copyright">&copy; {currentYear} {siteConfig.name}. All rights reserved.</p>
           {siteConfig.demoMode && (
             <p class="demo-notice">
-              Demonstration mode active. Booking requests are submitted through Netlify Forms; online payments and instant reservations are not processed.
+              Demonstration mode active. Booking requests are sent by email; online payments and instant reservations are not processed.
             </p>
           )}
         </div>

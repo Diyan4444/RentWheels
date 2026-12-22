@@ -1,18 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../config/site';
 ---
 
 <BaseLayout
-  title="Booking Enquiry Received | RentWheels"
-  description="Your vehicle booking enquiry has been received by RentWheels Mumbai."
+  title="Send Your Booking Enquiry | RentWheels"
+  description="Send your vehicle booking enquiry to RentWheels Mumbai by email."
   noindex={true}
 >
   <div class="container sent-page-container">
     <div class="confirmation-card">
-      <div class="status-icon" aria-hidden="true">&#10003;</div>
-      <h1 class="heading-2">Booking Enquiry Received</h1>
+      <h1 class="heading-2">One Step Left: Send Your Enquiry</h1>
       <p class="body-3 confirmation-intro">
-        Thank you for submitting your rental enquiry. Our Mumbai reservations team has received your request.
+        Your enquiry is ready but has not been sent yet. Open the email below and press send in your email app.
+      </p>
+
+      <a id="sendEnquiryEmail" href={`mailto:${siteConfig.contact.email}`} class="btn-primary button-md">Open the Email</a>
+      <p class="caption-2 confirmation-intro">
+        Nothing opened? Write to {siteConfig.contact.email} and include your reference number, dates and vehicles.
       </p>
 
       <div class="reference-box">
@@ -21,7 +26,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
 
       <div class="next-steps-block">
-        <h2 class="title-3">What happens next:</h2>
+        <h2 class="title-3">After you send it:</h2>
         <ol class="steps-list" role="list">
           <li class="caption-1">
             <strong>Availability Check:</strong> We verify fleet availability for your requested 24-hour periods in Mumbai.
@@ -30,13 +35,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <strong>Operator Confirmation:</strong> Our team contacts you via your phone or email to confirm pickup location, documents, and final pricing.
           </li>
           <li class="caption-1">
-            <strong>No Upfront Charge:</strong> This submission is an enquiry, not an instant charge. Payment is handled directly upon confirmation.
+            <strong>No Upfront Charge:</strong> Your email is an enquiry, not an instant charge. Payment is handled directly upon confirmation.
           </li>
         </ol>
       </div>
 
       <div class="action-buttons">
-        <a href="/fleet" class="btn-primary button-md">Back to the Fleet</a>
+        <a href="/fleet" class="btn-secondary button-md">Back to the Fleet</a>
         <a href="/" class="btn-secondary button-md">Return Home</a>
       </div>
     </div>
@@ -63,19 +68,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     flex-direction: column;
     align-items: center;
     gap: var(--space-300);
-  }
-
-  .status-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: var(--radius-full);
-    background-color: rgba(48, 164, 108, 0.2);
-    border: 2px solid var(--text-success);
-    color: var(--text-success);
-    font-size: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
   .confirmation-intro {
@@ -154,6 +146,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     const params = new URLSearchParams(window.location.search);
     const ref = params.get('ref');
     const display = document.getElementById('referenceCodeDisplay');
+    const emailLink = document.getElementById('sendEnquiryEmail') as HTMLAnchorElement | null;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('rentwheels.last_enquiry') ?? '{}');
+      if (emailLink && typeof saved.emailUrl === 'string' && saved.emailUrl.startsWith('mailto:')) {
+        emailLink.href = saved.emailUrl;
+      }
+    } catch {
+      // Keep the plain contact link if the saved enquiry can't be read.
+    }
     if (display) {
       if (ref) {
         display.textContent = ref;

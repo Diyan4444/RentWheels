@@ -18,7 +18,7 @@ RentWheels is an automotive rental platform for Mumbai, bringing five distinct v
 - **Exact 24-Hour Rental Billing:** Rental duration is calculated in consecutive 24-hour periods starting from the customer's selected pickup time (`Asia/Kolkata` timezone), with ceiling rounding for any commenced period. Calendar-day billing is not used.
 - **Indicative Price Estimation:** Transparent, formula-based rate estimates benchmarked against Mumbai market categories, eliminating arbitrary sample pricing.
 - **Trip Staging (Cart):** Client-side journey staging via `localStorage` allowing customers to combine up to 5 vehicles across any categories into one consolidated trip request.
-- **Booking Enquiry Workflow:** Genuine Netlify Forms submission (`booking-request`) with client validation, confirmation states, and reference code generation. No instant booking claims or false payment processing.
+- **Booking Enquiry Workflow:** The form checks the details, creates a reference code and prepares an email for the customer to send. No instant booking claims or payment processing.
 - **Cinematic Automotive Landing Page:** Asymmetric editorial composition with floating translucent glass navbar, integrated vehicle photography, and an architectural journey-planning search bar.
 - **Category Filtering & Search:** Category-specific routes (`/fleet/cars`, `/fleet/bikes`, etc.) and instant keyword search across vehicle names, categories, and brands.
 - **Backward Compatibility:** Permanent 301 redirects configured in `netlify.toml` for all legacy HTML endpoints.
@@ -31,8 +31,8 @@ RentWheels is an automotive rental platform for Mumbai, bringing five distinct v
 - **Language:** TypeScript 5 (Strict Mode enabled)
 - **Typography:** Geist & Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`)
 - **Styling:** Plain CSS with centralized Design Tokens (`tokens.css`, `base.css`)
-- **Testing:** Node.js native test runner with `tsx` (22 automated unit tests)
-- **Forms & Hosting:** [Netlify](https://www.netlify.com/) (Netlify Forms, static hosting, security headers)
+- **Testing:** Node.js native test runner with `tsx` (25 automated unit tests)
+- **Hosting:** Static files, on [Vercel](https://vercel.com/) or [Netlify](https://www.netlify.com/)
 
 ---
 
@@ -93,7 +93,7 @@ RentWheels/
 │   ├── pages/               # 31 file-based static routes (Home, Fleet, Vehicles, Trip)
 │   ├── scripts/             # Pure calculation modules (billing.ts, pricing.ts, trip.ts)
 │   └── styles/              # Design tokens and global CSS (tokens.css, base.css)
-├── tests/                   # 22 automated tests for billing, pricing, and vehicle data
+├── tests/                   # 25 automated tests for billing, pricing, and vehicle data
 ├── docs/                    # Architecture Decision Records (ADR) and pricing methodology
 ├── astro.config.mjs         # Astro static site configuration
 ├── netlify.toml             # Netlify build, security headers, and 301 legacy redirects
@@ -118,7 +118,7 @@ Displayed rates are **indicative estimates** calculated via a deterministic esti
 
 ### Booking Enquiries (Demonstration Mode)
 The platform operates in demonstration request mode:
-- Submitting an enquiry via `/trip` sends details to the reservations team through Netlify Forms.
+- Submitting an enquiry via `/trip` prepares an email, ready for the customer to send to the reservations team.
 - **No online payments** are collected or processed on this website.
 - Submissions generate an enquiry reference code for verification; they do not constitute instant confirmed reservations.
 
@@ -136,7 +136,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Known limits and next steps are in [ROAD
 - **GitHub:** [Diyan4444](https://github.com/Diyan4444)
 - **Email:** [diyanshah2301@gmail.com](mailto:diyanshah2301@gmail.com)
 - **Repository:** [https://github.com/Diyan4444/RentWheels](https://github.com/Diyan4444/RentWheels)
-- **Live Website:** [https://wheel-rent.netlify.app/](https://wheel-rent.netlify.app/)
+- **Live Website:** [https://rentwheels-livid.vercel.app/](https://rentwheels-livid.vercel.app/)
 
 ---
 
